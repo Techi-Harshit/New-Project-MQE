@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sneh Basera</title>
+<meta name="claude:search" content="Four-page website for Sneh Basera, Garden of Eden, a wellness resort beside the Ganga in Haridwar. Visitors read about meditation and satvik food and prepare an enquiry. Centred green layout with a river photo.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--forest:#244a32;--second:#527653;--sage:#eaf0e5;--bg:#faf9f4;--card:#fff;--line:#d6e1d0;--ink:#25382b;--muted:#657365;--head:#244a32;--shadow:0 4px 18px rgba(36,74,50,.07);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121c15;--card:#1a281e;--sage:#24372a;--line:#34493a;--ink:#e8eee4;--muted:#a9b8a8;--head:#cfe3c6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121c15;--card:#1a281e;--sage:#24372a;--line:#34493a;--ink:#e8eee4;--muted:#a9b8a8;--head:#cfe3c6;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lato,Mukta,sans-serif;text-align:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3,header>a{font-family:"Cormorant Garamond",Mukta,serif;color:var(--head);font-weight:500;line-height:1.15}
+h1{font-size:36px;margin:0 0 12px}h2{font-size:34px}h3{font-size:25px;margin:0 0 8px}p{margin:0 0 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 40px;min-height:78px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header>a{font-size:30px;font-weight:600;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+nav a{color:var(--ink);text-decoration:none;font-size:15.5px;padding:7px 16px;border-radius:24px;transition:background .25s,color .25s}
+nav a:hover,nav a.on{background:var(--sage);color:var(--head)}
+main{max-width:1200px;margin:auto;padding:0 24px}section[data-view]{display:none;padding:56px 0}[data-view].on{display:block}
+section>p{color:var(--muted);max-width:640px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:160px;margin:8px 6px 0;padding:8px 24px;border:1px solid var(--forest);border-radius:10px;background:var(--forest);color:#fff;font:400 16px Lato,Mukta,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.btn:hover{background:var(--second);border-color:var(--second);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--head);border-color:var(--second)}.btn.alt:hover{background:var(--sage)}
+.btn.light{background:transparent;border-color:#fff}.btn.light:hover{background:rgba(255,255,255,.18)}
+:focus-visible{outline:3px solid var(--second);outline-offset:3px}
+.hero{display:grid;border-radius:16px;overflow:hidden;color:#fff}.hero>*{grid-area:1/1}
+.hero img{width:100%;height:100%;min-height:480px;object-fit:cover;contain:size}
+.hero>div{z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 24px;background:rgba(18,40,26,.56)}
+.hero h1{color:#fff;font-size:56px}.hero .btn.light{color:#fff}
+.note{font-size:13.5px;margin:16px auto 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px;margin:40px 0 16px}
+.tile,.card,details{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.tile{display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tile:hover,.tile:focus-within{transform:translateY(-5px);box-shadow:0 12px 28px rgba(36,74,50,.14)}
+.tile>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.tile>div{flex:1;display:flex;flex-direction:column;align-items:center;padding:22px}.tile p{color:var(--muted)}.tile .btn{margin-top:auto}
+details{max-width:720px;margin:12px auto;padding:20px 24px}summary{cursor:pointer}
+figure{max-width:560px;margin:24px auto}figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px}figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+#form{max-width:560px;margin:40px auto 0;padding:24px}
+input,select{display:block;width:100%;min-height:46px;margin:4px 0 16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:center}
+#out{margin-top:20px}
+footer{padding:28px 16px;border-top:1px solid var(--line);background:var(--sage)}
+@media(max-width:640px){header{gap:6px;padding:10px 8px}header>a{font-size:26px}nav{gap:2px}nav a{font-size:15px;padding:5px 9px}main{padding:0 16px}section[data-view]{padding:32px 0}h1{font-size:34px}.hero h1{font-size:40px}.cards{margin-top:28px;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.tile:hover,.tile:focus-within,.btn:hover{transform:none}}
+details{padding:0;overflow:hidden;text-align:left}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;list-style:none;font-weight:400;border-radius:14px;transition:background .25s}
+summary::-webkit-details-marker{display:none}summary:hover{background:var(--sage)}summary:focus-visible{outline-offset:-3px}
+summary::after{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transition:transform .25s}
+details{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+details[open] summary::after{transform:rotate(180deg)}details p{margin:0;padding:4px 24px 20px;color:var(--muted)}
+.btn.cta{display:flex;width:fit-content;max-width:100%;margin:24px auto 0;padding:15px 26px;gap:10px;min-height:0;font-size:16px;font-weight:600;line-height:1.3;box-shadow:0 4px 12px rgba(36,74,50,.2);transition:background .25s,border-color .25s,transform .25s}
+.cta svg{flex:none;transition:transform .25s}.cta:hover svg{transform:translateX(3px)}
+[data-view=stay] .note{font-size:13px;line-height:1.5;color:var(--muted);opacity:1;max-width:420px;margin:16px auto 0}
+details[open] summary{border-radius:14px 14px 0 0}
+@media(prefers-reduced-motion:reduce){summary,summary::after,.cta svg{transition:none}.cta:hover svg{transform:none}}
+h2{margin:48px 0 12px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:12px}
+.gallery button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:none;cursor:zoom-in}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.review{max-width:560px;margin:0 auto;padding:24px}
+dialog{width:min(92vw,720px);border:0;border-radius:15px;padding:16px;background:var(--card);color:var(--ink);text-align:center}dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{max-width:100%;max-height:65vh;border-radius:10px}
+[data-view=contact] details{background:rgba(82,118,83,.14);border-color:rgba(82,118,83,.35);box-shadow:none}[data-view=contact] summary:hover{background:rgba(82,118,83,.18)}
+.quick{display:flex;justify-content:center;gap:18px;margin-top:24px}.quick a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(82,118,83,.14);font-size:22px;text-decoration:none;transition:transform .25s}.quick a:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+<header><a href="#home">स्नेह बसेरा · Sneh Basera</a>
+<nav><a href="#home">Home</a><a href="#stay">Stay &amp; Wellness</a><a href="#food">Food</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section data-view="home">
+<div class="hero"><img src="img/ganga.jpg" alt="The Ganga at Har Ki Pauri, Haridwar"><div>
+<h1>Peace beside Maa Ganga</h1><p>Sneh Basera, Garden of Eden, Haridwar<br>A resort for wellness, peace and happiness</p>
+
+<a class="btn" href="#contact">Send an enquiry</a><a class="btn light" href="#stay">Explore the resort</a></div></div>
+<p class="note">Photo: Har Ki Pauri, Haridwar, not the view from the resort.</p>
+<div class="cards"><article class="tile"><img src="img/huts.jpg" alt="Sample photo: Stay by the river"><div><h3>Stay by the river</h3><p>Quiet days right beside the holy Ganga.</p><a class="btn" href="#stay">See stay</a></div></article><article class="tile"><img src="img/veg.jpg" alt="Sample photo: Satvik food"><div><h3>Satvik food</h3><p>Meals with organically grown vegetables.</p><a class="btn" href="#food">See food</a></div></article><article class="tile"><img src="img/garden.jpg" alt="Sample photo: Meditation"><div><h3>Meditation</h3><p>Quiet rooms for meditation.</p><a class="btn" href="#stay">See wellness</a></div></article></div><p class="note">Photos are samples, not pictures of the resort.</p>
+<h2>Photo gallery</h2><p>Tap a photo to enlarge it. These are sample photos.</p>
+<div class="gallery"><button type="button"><img src="img/ganga.jpg" alt="The Ganga at Har Ki Pauri"></button><button type="button"><img src="img/huts.jpg" alt="Sample: cottages"></button><button type="button"><img src="img/room.jpg" alt="Sample: guest room"></button><button type="button"><img src="img/garden.jpg" alt="Sample: sitting areas"></button><button type="button"><img src="img/thali.jpg" alt="Sample: a traditional meal"></button><button type="button"><img src="img/gate.jpg" alt="Sample: entrance"></button></div>
+<h2>Guest reviews</h2><div class="card review"><p>No guest reviews yet. Stayed with us? Tell us about your visit.</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/917018220064?text=My%20review%20of%20Sneh%20Basera%3A%20">Share your review</a></div>
+</section>
+<section data-view="stay">
+<h1>Stay and wellness</h1><p>A peaceful riverside setting beside the Ganga.</p><div class="cards"><article class="tile"><img src="img/room.jpg" alt="Sample photo: Guest rooms"><div><h3>Guest rooms</h3><p>Rest and unwind by the river.</p></div></article><article class="tile"><img src="img/garden.jpg" alt="Sample photo: Meditation rooms"><div><h3>Meditation rooms</h3><p>Quiet rooms are available for meditation.</p></div></article><article class="tile"><img src="img/huts.jpg" alt="Sample photo: Wellness centre"><div><h3>Wellness centre</h3><p>A rejuvenating wellness centre.</p></div></article></div><a class="btn cta" href="#contact">Enquire About Your Stay<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="note">Photos are samples, not pictures of the resort.</p>
+</section>
+<section data-view="food">
+<h1>Fresh satvik food</h1><p>Simple, healthy meals for a peaceful stay.</p><div class="cards"><article class="tile"><img src="img/veg.jpg" alt="Sample photo: Choose your vegetables"><div><h3>Choose your vegetables</h3><p>Pick from vegetables grown organically.</p></div></article><article class="tile"><img src="img/thali.jpg" alt="Sample photo: Satvik meals"><div><h3>Satvik meals</h3><p>Fresh and healthy satvik food.</p></div></article><article class="tile"><img src="img/salad.jpg" alt="Sample photo: Cook in the kitchen"><div><h3>Cook in the kitchen</h3><p>Ask us if you would like to cook.</p><a class="btn" href="#contact" data-pick="Cooking in the kitchen">Ask to cook</a></div></article></div><p class="note">Photos are samples, not pictures of the resort.</p>
+</section>
+<section data-view="contact">
+<h1>Contact us</h1>
+<figure><img src="img/gate.jpg" alt="Sample photo: entrance"><figcaption>Sample photo: entrance</figcaption></figure><p>Khasra No. 78, Gram Kangri, Shyampur,<br>Haridwar, Uttarakhand 249408</p>
+<a class="btn" href="tel:+917018220064">Call 7018220064</a>
+<a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gram+Kangri+Shyampur+Haridwar+249408">Open map of the area</a>
+<form class="card" id="form"><h3>Send an enquiry on WhatsApp</h3>
+<label>Your name<input id="nm" required></label>
+<label>Visit date<input id="dt" type="date" required></label>
+<label>Guests<input id="g" type="number" min="1" value="2" required></label>
+<label>Interested in<select id="int"><option>Stay</option><option>Meditation</option><option>Wellness centre</option><option>Cooking in the kitchen</option></select></label>
+<button class="btn">Prepare message</button>
+<p id="out" hidden><span id="msg"></span><br><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+</form>
+<h2>Questions and answers</h2>
+<details><summary>Where is Sneh Basera?</summary><p>Khasra No. 78, Gram Kangri, Shyampur, Haridwar, beside the Ganga.</p></details>
+<details><summary>What food is served?</summary><p>Satvik food. You can choose from organically grown vegetables.</p></details>
+<details><summary>Can I cook in the kitchen?</summary><p>Yes, you can ask to cook. Please mention it in your enquiry.</p></details>
+<details><summary>Are there meditation rooms?</summary><p>Yes, meditation rooms are available.</p></details>
+<details><summary>How do I book?</summary><p>Send the enquiry on WhatsApp or call 7018220064. Ask about prices, timings and cancellation.</p></details>
+<div class="quick"><a href="#home" aria-label="Home">🏠</a><a href="tel:+917018220064" aria-label="Call 7018220064">📞</a><a target="_blank" rel="noopener" href="https://www.instagram.com/snehbaseraecoresort/" aria-label="Instagram">📸</a></div>
+
+</section>
+</main>
+
+<dialog id="box"><img alt=""><p></p><button type="button" class="btn" onclick="box.close()">Close</button></dialog>
+<script>
+document.querySelectorAll(".gallery button").forEach(b=>b.onclick=()=>{const i=b.firstChild,d=document.getElementById("box");d.querySelector("img").src=i.src;d.querySelector("img").alt=i.alt;d.querySelector("p").textContent=i.alt;d.showModal()});
+const $=i=>document.getElementById(i);
+function show(){const h=location.hash.slice(1),v=document.querySelector('[data-view="'+h+'"]')?h:"home";
+document.querySelectorAll("[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+v));scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+document.querySelectorAll("[data-pick]").forEach(a=>a.onclick=()=>$("int").value=a.dataset.pick);
+const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("dt").min=d.toISOString().slice(0,10);
+$("form").oninput=()=>$("out").hidden=true;
+$("form").onsubmit=e=>{e.preventDefault();
+const t=`Namaste, I am ${$("nm").value}. I would like to visit Sneh Basera on ${$("dt").value} with ${$("g").value} guest(s). Interested in: ${$("int").value}.`;
+$("msg").textContent=t;$("wa").href="https://wa.me/917018220064?text="+encodeURIComponent(t);$("out").hidden=false};
+</script>
+</body>
+</html>
