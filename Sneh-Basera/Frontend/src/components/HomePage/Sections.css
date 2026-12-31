@@ -1,0 +1,103 @@
+.resort-section {
+  overflow-x: clip;
+  --green: #173e34;
+  --accent: #946c35;
+  padding-block: clamp(56px, 6.25vw, 100px);
+  color: var(--green);
+  background: #f9f7ef;
+}
+
+.section-grid {
+  width: min(85%, 1300px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8%;
+  align-items: center;
+}
+
+.section-grid img {
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+  font-size: var(--eyebrow);
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+
+.resort-section h2 {
+  margin: 16px 0 22px;
+  letter-spacing: -.025em;
+}
+
+.resort-section h4 {
+  margin: 24px 0 16px;
+  letter-spacing: -.02em;
+}
+
+.resort-section p:not(.eyebrow) {
+  max-width: 32em;
+  color: #41564d;
+}
+
+.gallery-link {
+  margin-top: 28px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid;
+  font-size: var(--button);
+  font-weight: 600;
+}
+
+.gallery-link span, #stay .button span { margin-left: 10px; }
+.gallery-link:hover { color: var(--accent); }
+
+#stay { background: #e6ece2; }
+#stay details { border: none; border-bottom: 1px solid #173e3433; }
+#stay summary {
+  min-height: 64px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#stay summary::after {
+  background: none;
+  flex-basis: auto;
+}
+
+#stay details p { padding-bottom: 26px; }
+#stay .button { margin-top: 26px; background: var(--green); }
+#stay .button:hover { background: var(--gold); }
+
+#grounds, #dining { scroll-margin-top: 16px; }
+
+@media (max-width: 1024px) {
+  .section-grid { gap: 5%; }
+}
+
+@media (max-width: 800px) {
+  .section-grid { grid-template-columns: 1fr; gap: 32px; }
+  .resort-section { padding-block: 44px; }
+  .stay-photo { grid-row: 1; }
+  .resort-section p:not(.eyebrow) { max-width: none; }
+}
+
+@media (max-width: 700px) {
+  .resort-section h2 { margin-block: 14px 18px; }
+  .resort-section h4 { margin: 20px 0 12px; }
+  .eyebrow { letter-spacing: .15em; gap: 10px; }
+  .eyebrow::before { width: 26px; }
+}

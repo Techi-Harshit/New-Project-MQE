@@ -1,0 +1,91 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f8f7f1;
+  --ink: #0b3e3e;
+  --gold: #e4cb98;
+  --line: #0b3e3e40;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --h1: 96px;
+  --h2: 64px;
+  --h3: 44px;
+  --h4: 32px;
+  --h5: 26px;
+  --h6: 22px;
+  --nav: 15px;
+  --button: 15px;
+  --eyebrow: 12px;
+  --faq: 18px;
+  font-family: Manrope, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+* { box-sizing: border-box; }
+body, p, h1, h2, h3, h4, h5, h6 { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font: 400 1em/1.06 var(--serif); }
+h1 { font-size: var(--h1); }
+h2 { font-size: var(--h2); }
+h3 { font-size: var(--h3); }
+h4 { font-size: var(--h4); }
+h5 { font-size: var(--h5); }
+h6 { font-size: var(--h6); }
+p { line-height: 1.75; }
+a { text-decoration: none; color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; padding: 0; border: none; }
+button, a, summary { transition: background-color 120ms, color 120ms; }
+:focus-visible { outline: 3px solid #ba7727; outline-offset: 3px; }
+img { display: block; width: 100%; object-fit: cover; }
+.container { width: min(88%, 1300px); margin: auto; }
+
+@media (max-width: 1024px) {
+  :root {
+    --h1: 72px;
+    --h2: 52px;
+    --h3: 38px;
+    --h4: 30px;
+    --h5: 24px;
+    --h6: 20px;
+    --faq: 17px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --h1: 52px;
+    --h2: 42px;
+    --h3: 32px;
+    --h4: 28px;
+    --h5: 22px;
+    --nav: 16px;
+    --button: 14px;
+    --eyebrow: 11px;
+    --faq: 16px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
