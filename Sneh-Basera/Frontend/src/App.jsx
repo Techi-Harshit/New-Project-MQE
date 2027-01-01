@@ -1,14 +1,14 @@
-import RoomsPage from './pages/RoomsPage'
-import DiningPage from './pages/DiningPage'
+import RoomsPage from './components/Room/RoomsPage'
+import DiningPage from './components/Dining/DiningPage'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
-import HomePage from './pages/HomePage'
-import MeditationPage from './pages/MeditationPage'
-import JournalPage from './pages/JournalPage'
-import JournalArticlePage from './pages/JournalArticlePage'
-import ReviewsPage from './pages/ReviewsPage'
-import ContactPage from './pages/ContactPage'
-import NotFoundPage from './pages/NotFoundPage'
+import HomePage from './components/HomePage/HomePage'
+import MeditationPage from './components/Meditation/MeditationPage'
+import JournalPage from './components/Journal/JournalPage'
+import JournalArticlePage from './components/JournalArticle/JournalArticlePage'
+import ReviewsPage from './components/Reviews/ReviewsPage'
+import ContactPage from './components/ContactUs/ContactPage'
+import NotFoundPage from './components/NotFound/NotFoundPage'
 
 export default function App() {
   return (
