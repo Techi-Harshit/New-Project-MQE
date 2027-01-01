@@ -1,0 +1,6 @@
+.meditation-intro h2 em { display: block; }
+.meditation-intro p + p { margin-top: 16px; }
+.meditation-intro img { object-position: 80% center; }
+@media (max-width: 900px) {
+  .meditation-intro h2 em { display: inline; }
+}

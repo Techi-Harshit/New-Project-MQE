@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  .journal-ready {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 550ms var(--j-ease), transform 550ms var(--j-ease);
+  }
+  .journal-ready.journal-visible, .journal-ready:focus-within {
+    opacity: 1; transform: none;
+  }
+}

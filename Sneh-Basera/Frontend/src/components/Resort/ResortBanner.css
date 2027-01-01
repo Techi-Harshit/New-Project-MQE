@@ -1,0 +1,29 @@
+.detail-banner .detail-width {
+  display: grid;
+  grid-template-columns: 34fr 66fr;
+  align-items: center;
+  gap: 3%;
+  padding-block: clamp(34px, 3.5vw, 60px);
+}
+.detail-banner h1 { font-size: clamp(56px, 6.6vw, 102px); line-height: .99; }
+.detail-banner em { display: block; }
+.detail-triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(9px, 1.6vw, 26px); }
+.detail-triptych > div, .detail-image { overflow: hidden; }
+.detail-triptych > div { aspect-ratio: .76; border-radius: 6px; }
+.detail-triptych > div:nth-child(2) { transform: translateY(-5%); }
+.detail-triptych > div:not(:nth-child(2)) { transform: translateY(5%); }
+.detail-triptych img, .detail-image img { height: 100%; transition: transform 900ms var(--ease); }
+@media (hover: hover) {
+  .detail-triptych img:hover, .detail-image img:hover { transform: scale(1.045); }
+}
+@media (max-width: 740px) {
+  .detail-banner .detail-width { grid-template-columns: 1fr; gap: 28px; }
+  .detail-banner h1 { font-size: clamp(40px, 11vw, 60px); }
+  .detail-banner em { display: inline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail-banner h1, .resort-detail .arrived { animation: detail-in 750ms var(--ease) backwards; }
+  .detail-triptych > div { animation: detail-open 950ms var(--ease) backwards; }
+  .detail-triptych > div:nth-child(2) { animation-delay: 100ms; }
+  .detail-triptych > div:nth-child(3) { animation-delay: 200ms; }
+}

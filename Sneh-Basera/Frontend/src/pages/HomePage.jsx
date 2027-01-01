@@ -1,3 +1,4 @@
+import '../components/HomePage/Sections.css'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Hero from '../components/HomePage/Hero'
@@ -5,30 +6,63 @@ import Welcome from '../components/HomePage/Welcome'
 import Stays from '../components/HomePage/Stays'
 import MeditationDining from '../components/HomePage/MeditationDining'
 import ResortVideo from '../components/HomePage/ResortVideo'
+import JournalSection from '../components/HomePage/JournalSection'
+import ReviewsSection from '../components/HomePage/ReviewsSection'
 import FAQ from '../components/HomePage/FAQ'
 import '../components/HomePage/HomePage.css'
+import '../components/HomePage/HomeSpacing.css'
 
 export default function HomePage() {
-  const { hash } = useLocation()
+  const { hash, key } = useLocation()
 
   useEffect(() => {
-    const targets = document.querySelectorAll(
-      '.section-grid > *, #faq .container > *, .experiences > *, .footer-columns > *, .copyright'
-    )
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) {
-          entry.target.classList.remove('section-enter')
-        } else if (entry.intersectionRatio >= 0.2) {
-          entry.target.classList.add('section-enter')
+          entry.target.classList.remove('revealed')
+        } else if (entry.intersectionRatio >= 0.15) {
+          entry.target.classList.add('revealed')
         }
       }
-    }, { rootMargin: '-10% 0px -24px 0px', threshold: [0, 0.2] })
+    }, { rootMargin: window.innerWidth <= 1024 ? '0px 0px -48px 0px' : '0px 0px -25% 0px', threshold: [0, 0.15] })
+    document.querySelectorAll('.editorial [data-reveal]').forEach(element => observer.observe(element))
 
-    targets.forEach(target => observer.observe(target))
+    const targets = document.querySelectorAll(
+      '.section-grid, #faq .container, .footer-columns, .copyright'
+    )
+    const children = Array.from(targets).flatMap(target =>
+      target.matches('.copyright') ? [target] : Array.from(target.children)
+    )
+    let frame = 0
+    function updateReveals() {
+      frame = 0
+      const headerHeight = document.querySelector('header').offsetHeight
+      const available = window.innerHeight - headerHeight - 16
+      const threshold = window.innerWidth <= 1024 ? 0.25 : 0.9
+      for (const child of children) {
+        const bounds = child.getBoundingClientRect()
+        const required = Math.min(bounds.height, available) * threshold
+        const visible = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, headerHeight))
+        child.classList.add('reveal-ready')
+        if (visible >= required) child.classList.add('section-enter')
+        else if (visible === 0) child.classList.remove('section-enter')
+      }
+    }
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateReveals)
+    }
+
+    scheduleUpdate()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    window.addEventListener('load', scheduleUpdate)
     return () => {
       observer.disconnect()
-      targets.forEach(target => target.classList.remove('section-enter'))
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      window.removeEventListener('load', scheduleUpdate)
+      children.forEach(child => child.classList.remove('section-enter', 'reveal-ready'))
     }
   }, [])
 
@@ -42,7 +76,7 @@ export default function HomePage() {
         section.scrollIntoView()
       }
     })
-  }, [hash])
+  }, [hash, key])
 
   return (
     <>
@@ -51,6 +85,8 @@ export default function HomePage() {
       <Stays />
       <MeditationDining />
       <ResortVideo />
+      <JournalSection />
+      <ReviewsSection />
       <FAQ />
     </>
   )

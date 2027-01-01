@@ -1,0 +1,15 @@
+.contact-social { background: #F2F1E9; }
+.contact-social > div { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
+.contact-social small { display: block; margin-top: 12px; color: #49615a; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-social.contact-in-view { transition-delay: 100ms; }
+  .contact-social a span { display: inline-block; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+  .contact-social a:is(:hover, :focus-visible) span { transform: translate(3px, -3px); }
+}
+@media (max-width: 1024px) {
+  .contact-social a, .contact-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .contact-social > div { gap: 4px 16px; }
+}
+@media (min-width: 640px) and (max-width: 800px) {
+  .contact-social > div { flex-direction: column; align-items: start; }
+}

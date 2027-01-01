@@ -1,0 +1,26 @@
+.meditation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px 30px;
+  margin-top: 30px;
+}
+.meditation-actions .button {
+  gap: 14px;
+  min-height: 54px;
+  transition: background-color 300ms, transform 300ms;
+}
+.meditation-actions .button:hover { transform: translateY(-3px); }
+.meditation-actions span { font-size: 19px; }
+.meditation-invitation { background: var(--mist); }
+
+@media (max-width: 900px) {
+  .meditation-invitation .meditation-photo { grid-row: 1; }
+}
+@media (max-width: 700px) {
+  .meditation-actions { gap: 12px 24px; margin-top: 22px; }
+  .meditation-actions .button { padding-inline: 18px; gap: 10px; }
+}
+@media (max-width: 700px) {
+  .meditation-actions { row-gap: 6px; }
+}

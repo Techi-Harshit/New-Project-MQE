@@ -1,0 +1,42 @@
+.contact-form-panel > p:not(.contact-kicker) { margin-top: 12px; max-width: 55ch; }
+.contact-form { margin-top: 24px; display: grid; gap: 16px; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font: 600 14px/1.5 Manrope, sans-serif; min-width: 0; }
+.contact-form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #0A403F55;
+  border-radius: 3px;
+  background: #fffefa;
+  color: #0A403F;
+  font: 400 15px/1.5 Manrope, sans-serif;
+  padding: 12px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 20px;
+  background: #0A403F;
+  color: #FAF9F4;
+  font-weight: 600;
+  border: 1px solid #0A403F;
+}
+.contact-submit:hover { background: #E3CA96; color: #0A403F; }
+.contact-form-note { font-size: 13px; color: #49615a; }
+@media (max-width: 520px) {
+  .contact-fields { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-submit { transition: background-color 250ms, color 250ms; }
+  .contact-form :is(input, select, textarea) { transition: border-color 250ms, background-color 250ms; }
+  .contact-form :is(input, select, textarea):focus { border-color: #0A403F; background: #FAF9F4; }
+}
+@media (max-width: 1024px) {
+  .contact-form :is(input, select, textarea) { font-size: 16px; min-height: 48px; }
+}
+@media (max-width: 520px) {
+  .contact-submit { width: 100%; justify-content: center; }
+}

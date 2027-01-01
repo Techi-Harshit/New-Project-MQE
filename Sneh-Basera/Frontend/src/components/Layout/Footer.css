@@ -1,0 +1,72 @@
+.resort-footer {
+  color: #FAF9F4;
+  background:
+    linear-gradient(110deg, #0A403FF2, #0A403FE8 62%, #0A403FEF),
+    url('/images/river.webp') center 48% / cover;
+}
+
+.resort-footer { overflow: clip; font-size: 15px; }
+.footer-inner { width: min(88%, 1300px); margin: auto; }
+.footer-columns {
+  display: grid;
+  grid-template-columns: .8fr 1.6fr 1fr;
+  gap: 5%;
+  align-items: start;
+  padding-block: clamp(26px, 3vw, 46px);
+}
+.footer-identity { display: flex; flex-direction: column; align-items: start; gap: 24px; }
+.footer-brand .brand { font-size: 34px; }
+.footer-brand small, .footer-columns h2, .resort-footer a:hover,
+.footer-columns form button { color: var(--gold); }
+.footer-booking {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding-inline: 16px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.resort-footer .footer-booking:hover { background: var(--gold); color: var(--ink); }
+.footer-columns h2 { font-size: 28px; margin-bottom: 10px; }
+.footer-columns nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 12px;
+}
+.footer-columns nav h2 { grid-column: 1 / -1; }
+.footer-columns nav a, .copyright a { display: flex; align-items: center; min-height: 34px; }
+.footer-columns form { display: flex; border: 1px solid #E3CA9699; margin-block: 16px 8px; }
+.footer-columns form:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.footer-columns input { flex: 1; min-width: 0; padding: 10px; background: none; border: 0; outline: none; font-size: 16px; }
+.footer-columns input::placeholder, .footer-columns small { color: #E0EBE9; }
+.footer-columns form button { width: 44px; height: 44px; font-size: 22px; }
+.copyright {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid #E3CA9655;
+  font-size: 13px;
+  padding-block: 8px max(8px, env(safe-area-inset-bottom));
+}
+@media (max-width: 1024px), (pointer: coarse) {
+  .footer-columns nav a, .copyright a { min-height: 44px; }
+}
+@media (max-width: 1024px) {
+  .footer-columns { grid-template-columns: 1.35fr 1fr; gap: 20px 5%; }
+  .footer-identity { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .footer-brand .brand { font-size: 28px; }
+  .footer-columns h2 { margin-bottom: 4px; font-size: 25px; }
+}
+@media (max-width: 680px) {
+  .footer-columns { grid-template-columns: 1fr; padding-block: 22px; gap: 16px; font-size: 14px; }
+  .footer-columns nav { border-block: 1px solid #E3CA9655; padding-block: 5px; column-gap: 6px; }
+  .footer-columns nav h2 { display: none; }
+  .footer-columns form { margin-block: 10px 5px; }
+  .footer-booking { padding-inline: 10px; gap: 6px; }
+  .footer-brand .brand { font-size: 25px; }
+  .copyright { font-size: clamp(11px, 3vw, 13px); padding-block: 2px max(2px, env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,10 @@
+/* Keep the homepage sections close while preserving their internal layouts. */
+main#home > :is(section.editorial, section.resort-section, section.journal-section, section#faq) {
+  padding-block: clamp(22px, 2.2vw, 36px);
+}
+
+@media (max-width: 700px) {
+  main#home > :is(section.editorial, section.resort-section, section.journal-section, section#faq) {
+    padding-block: 20px;
+  }
+}

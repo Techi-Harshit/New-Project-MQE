@@ -1,0 +1,33 @@
+.room-frame { position: relative; overflow: hidden; aspect-ratio: 1.72; }
+.room-frame img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 650ms var(--ease), transform 1100ms var(--ease);
+}
+.room-frame img:first-child { opacity: 1; }
+.room-frame .room-shown {
+  opacity: 1;
+  transform: scale(1);
+}
+.room-fullscreen {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  background: var(--ivory);
+  color: var(--teal);
+  transition: background-color 250ms var(--ease);
+}
+.room-fullscreen:hover { background: var(--gold); }
+.room-fullscreen:focus-visible { outline-color: var(--teal); }
+@media (max-width: 800px) {
+  .room-fullscreen { top: 8px; right: 8px; }
+}
