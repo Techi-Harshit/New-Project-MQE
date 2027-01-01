@@ -17,7 +17,10 @@ export default function ResortPage({ title, images, children }) {
     if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        entry.target.classList.toggle('arrived', entry.isIntersecting)
+        if (entry.isIntersecting) {
+          entry.target.classList.add('arrived')
+          observer.unobserve(entry.target)
+        }
       }
     }, { threshold: 0.08 })
     const elements = page.current.querySelectorAll('[data-arrival]')
