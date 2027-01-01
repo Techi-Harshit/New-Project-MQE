@@ -80,28 +80,15 @@
   background: var(--teal);
   color: var(--ivory);
   padding: 16px 26px;
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  transition: color 400ms var(--ease);
+  transition: color 300ms ease, background-color 300ms ease;
 }
-.stay-enquiry.button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.stay-enquiry.button:is(:hover, :focus-visible) {
   background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 400ms var(--ease);
+  color: var(--teal);
 }
-.stay-enquiry.button:is(:hover, :focus-visible) { color: var(--teal); }
-.stay-enquiry.button:is(:hover, :focus-visible)::before { transform: scaleX(1); }
 .stay-enquiry span {
   font: 400 17px Manrope, sans-serif;
-  transition: transform 400ms var(--ease);
 }
-.stay-enquiry:is(:hover, :focus-visible) span { transform: translate(3px,-3px); }
 @media (prefers-reduced-motion: no-preference) {
   #stay .stays-grid > h2, #stay .room-option, #stay .stay-enquiry, #stay .room-frame {
     opacity: 0;
