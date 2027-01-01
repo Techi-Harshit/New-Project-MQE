@@ -38,7 +38,10 @@
   color: var(--nav-teal);
   background: var(--nav-gold);
 }
-.over-hero:not(.is-compact) .resort-header-bar .resort-nav-booking::before { background: var(--nav-ivory); }
+.over-hero:not(.is-compact) .resort-header-bar .resort-nav-booking:is(:hover, :focus-visible) {
+  color: var(--nav-teal);
+  background: var(--nav-ivory);
+}
 .over-hero:not(.is-compact) .resort-menu-toggle { border-color: #faf9f480; }
 .over-hero:not(.is-compact) .resort-menu-toggle span,
 .over-hero:not(.is-compact) .resort-menu-toggle span::after { background: var(--nav-ivory); }
@@ -142,8 +145,6 @@
 
 .resort-header-actions { justify-self: end; gap: 12px; }
 .resort-nav-booking {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -153,23 +154,13 @@
   color: var(--nav-ivory);
   font: 600 15px/1.4 Manrope, sans-serif;
   white-space: nowrap;
-  overflow: hidden;
-  transition: color 400ms, background-color 400ms;
+  transition: color 300ms ease, background-color 300ms ease;
 }
-.resort-nav-booking::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.resort-nav-booking:is(:hover, :focus-visible) {
   background: var(--nav-gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 400ms var(--nav-ease);
+  color: var(--nav-teal);
 }
-.resort-nav-booking:is(:hover, :focus-visible) { color: var(--nav-teal); }
-.resort-nav-booking:is(:hover, :focus-visible)::before { transform: scaleX(1); }
-.resort-nav-booking span:last-child { font-size: 19px; line-height: 1; transition: transform 400ms var(--nav-ease); }
-.resort-nav-booking:is(:hover, :focus-visible) span:last-child { transform: translate(3px, -3px); }
+.resort-nav-booking span:last-child { font-size: 19px; line-height: 1; }
 
 .resort-menu-toggle { display: none; }
 .resort-menu-drawer {

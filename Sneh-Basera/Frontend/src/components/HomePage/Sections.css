@@ -55,12 +55,12 @@
 }
 .editorial-photo { overflow: hidden; }
 .editorial-photo img { height: 100%; }
-.editorial-link span, .stay-enquiry span {
+.editorial-link span {
   display: inline-block;
   font: 400 .72em Manrope, sans-serif;
   transition: transform 350ms var(--ease);
 }
-.editorial-link:is(:hover, :focus-visible) span, .stay-enquiry:hover span {
+.editorial-link:is(:hover, :focus-visible) span {
   transform: translate(3px, -3px);
 }
 .experience-grid {
