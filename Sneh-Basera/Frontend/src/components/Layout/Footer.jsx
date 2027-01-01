@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { booking, whatsapp } from '../../data/resort'
+import { whatsapp } from '../../data/resort'
 import Brand from './Brand'
 import './Footer.css'
 
@@ -36,9 +36,6 @@ export default function Footer() {
         <div className="footer-columns">
           <div className="footer-identity">
             <Link className="footer-brand" to="/#home" aria-label="Sneh Basera home"><Brand /></Link>
-            <a className="footer-booking" href={booking} target="_blank" rel="noreferrer">
-              Plan your stay <span aria-hidden="true">↗</span>
-            </a>
           </div>
           <nav aria-label="Explore the resort">
             <h2>Explore</h2>

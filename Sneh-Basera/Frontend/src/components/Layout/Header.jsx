@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { booking } from '../../data/resort'
 import Brand from './Brand'
 import './Header.css'
 
@@ -12,11 +11,21 @@ const links = [
   ['Contact Us', '/contact'],
 ]
 
-function BookingLink() {
+function BookingLink({ onClick }) {
+  const { pathname, hash } = useLocation()
   return (
-    <a className="resort-nav-booking" href={booking} target="_blank" rel="noreferrer">
+    <Link
+      className="resort-nav-booking"
+      to="/contact#enquiry-form"
+      onClick={() => {
+        onClick?.()
+        if (pathname === '/contact' && hash === '#enquiry-form') {
+          document.getElementById('enquiry-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      }}
+    >
       <span>Booking Enquiry</span><span aria-hidden="true">↗</span>
-    </a>
+    </Link>
   )
 }
 
@@ -114,7 +123,7 @@ export default function Header() {
           <Link to="/#home" aria-label="Sneh Basera home"><Brand /></Link>
           <nav className="resort-desktop-nav" aria-label="Main">{navigationLinks()}</nav>
           <div className="resort-header-actions">
-            <BookingLink />
+            <BookingLink onClick={() => setOpen(false)} />
             <button ref={toggle} className="resort-menu-toggle" type="button" aria-label="Open navigation menu"
               aria-expanded={open} aria-controls="resort-menu-drawer" onClick={() => setOpen(true)}>
               <span aria-hidden="true" />
@@ -136,7 +145,7 @@ export default function Header() {
           </button>
         </div>
         <nav aria-label="Mobile navigation">{navigationLinks()}</nav>
-        <BookingLink />
+        <BookingLink onClick={() => setOpen(false)} />
       </dialog>
     </header>
   )

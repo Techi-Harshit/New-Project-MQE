@@ -1,5 +1,5 @@
+import { Link } from 'react-router-dom'
 import { stays } from '../../data/stays'
-import { whatsapp } from '../../data/resort'
 import './RoomList.css'
 
 const descriptions = {
@@ -21,9 +21,7 @@ export default function RoomList() {
               <p className="detail-label">0{index + 1} / 0{stays.length}</p>
               <h3>{room.name}</h3>
               <p>{descriptions[room.id]}</p>
-              <a className="button gold" href={whatsapp + '?text=' + encodeURIComponent(
-                'Hello Sneh Basera, please share rates and availability for the ' + room.name + '.'
-              )} target="_blank" rel="noreferrer" aria-label={'Enquire about ' + room.name}>Booking Enquiry ↗</a>
+              <Link className="button gold" to="/contact#enquiry-form" aria-label={'Enquire about ' + room.name}>Booking Enquiry ↗</Link>
             </div>
           </article>
         ))}
