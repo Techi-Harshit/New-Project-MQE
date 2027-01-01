@@ -1,0 +1,83 @@
+.meditation-page {
+  --ink: #0A403F;
+  --gold: #E3CA96;
+  --paper: #FAF9F4;
+  --mist: #E0EBE9;
+  --space: clamp(50px, 5.7vw, 96px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color: var(--ink);
+  background: var(--paper);
+}
+.meditation-wrap {
+  width: min(86%, 1300px);
+  margin-inline: auto;
+}
+.meditation-wrap h1, .meditation-wrap h2 {
+  letter-spacing: -.025em;
+  margin-block: 20px 24px;
+}
+.meditation-wrap p:not(.meditation-kicker) {
+  max-width: 32em;
+  line-height: 1.8;
+}
+.meditation-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #83602d;
+  text-transform: uppercase;
+  font-size: var(--eyebrow);
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.meditation-kicker::before {
+  content: '';
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+}
+.meditation-intro, .meditation-invitation .meditation-wrap {
+  display: grid;
+  grid-template-columns: 51% 41%;
+  gap: 8%;
+  align-items: center;
+  padding-block: var(--space);
+}
+.meditation-photo { overflow: hidden; border-radius: 5px; }
+.meditation-photo img { aspect-ratio: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .meditation-reveal .meditation-copy {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 800ms ease, transform 950ms var(--ease);
+  }
+  .meditation-reveal .meditation-photo {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1100ms var(--ease);
+  }
+  .meditation-reveal .meditation-photo img {
+    transform: scale(1.12);
+    transition: transform 1500ms var(--ease);
+  }
+  .meditation-visible .meditation-copy, .meditation-copy:focus-within { opacity: 1; transform: none; }
+  .meditation-visible .meditation-photo { clip-path: inset(0); }
+  .meditation-visible .meditation-photo img { transform: none; }
+  @keyframes meditation-enter {
+    from { opacity: 0; transform: translateY(20px); }
+  }
+}
+.meditation-invitation .meditation-wrap { grid-template-columns: 43% 49%; }
+@media (max-width: 900px) {
+  .meditation-intro, .meditation-invitation .meditation-wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .meditation-copy p:not(.meditation-kicker) { max-width: 100%; }
+}
+@media (max-width: 700px) {
+  .meditation-kicker { gap: 10px; letter-spacing: .13em; }
+  .meditation-kicker::before { width: 22px; }
+}
+@media (max-width: 1024px) {
+  .meditation-copy h2, .meditation-hero h1 { text-wrap: balance; }
+}

@@ -1,0 +1,82 @@
+dialog.resort-gallery {
+  --gallery-ivory: #FAF9F4;
+  --gallery-gold: #E3CA96;
+  --gallery-teal: #0A403F;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: var(--gallery-teal);
+  color: var(--gallery-ivory);
+  padding: 24px clamp(16px, 4vw, 64px);
+}
+
+.resort-gallery[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 18px;
+}
+
+html:has(.resort-gallery[open]) { overflow: hidden; }
+.resort-gallery .gallery-close {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  top: 16px;
+  font-size: 30px;
+}
+
+.resort-gallery button {
+  background: var(--gallery-teal);
+  color: var(--gallery-ivory);
+  border: 1px solid var(--gallery-ivory);
+  border-radius: 50%;
+  transition: color 300ms, background-color 300ms;
+}
+
+.resort-gallery button:is(:hover, :focus-visible) {
+  background: var(--gallery-gold);
+  color: var(--gallery-teal);
+}
+
+.resort-gallery button:focus-visible { outline-color: var(--gallery-gold); }
+.gallery-stage { position: relative; min-height: 0; touch-action: pan-y; }
+.resort-gallery .gallery-stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  transition: opacity 350ms cubic-bezier(.22, 1, .36, 1);
+}
+.gallery-stage img[aria-hidden="true"] { opacity: 0; }
+.resort-gallery .gallery-controls {
+  padding: 0;
+  gap: 12px;
+  justify-self: center;
+  width: min(100%, 780px);
+}
+.gallery-controls button { flex-shrink: 0; }
+.gallery-controls h2 { font-size: clamp(26px, 3vw, 42px); margin-block: 5px; }
+.gallery-controls span { color: var(--gallery-gold); font-size: 14px; letter-spacing: .12em; }
+.gallery-controls p { font-size: 15px; line-height: 1.4; }
+.gallery-thumbnails { display: flex; justify-content: center; gap: 8px; }
+.gallery-thumbnails button {
+  width: min(6vw, 76px);
+  height: 52px;
+  border-radius: 0;
+  border: 2px solid transparent;
+  opacity: .72;
+  overflow: hidden;
+}
+.gallery-thumbnails button:is([aria-current="true"], :hover, :focus-visible) {
+  opacity: 1;
+  border-color: var(--gallery-gold);
+}
+.resort-gallery .gallery-thumbnails img { height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+  .gallery-thumbnails { display: none; }
+  .resort-gallery[open] { grid-template-rows: minmax(0, 1fr) auto; }
+  .resort-gallery .gallery-controls { gap: 8px; }
+  .gallery-controls p { font-size: 14px; }
+}

@@ -1,0 +1,12 @@
+.brand {
+  display: block;
+  text-align: center;
+  font: 30px/1 var(--serif);
+}
+.brand small {
+  display: block;
+  margin-top: 8px;
+  font: 700 9px/1 Manrope, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .19em;
+}

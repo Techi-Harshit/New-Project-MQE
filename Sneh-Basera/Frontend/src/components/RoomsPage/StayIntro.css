@@ -1,0 +1,2 @@
+.stay-intro > p { max-width: 54ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; }
+.stay-intro > div { flex-shrink: 0; }

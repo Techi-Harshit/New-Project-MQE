@@ -1,0 +1,7 @@
+.journal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); }
+@media (max-width: 700px) {
+  .journal-cards { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (min-width: 600px) and (max-width: 900px) {
+  .journal-cards { grid-template-columns: 1fr; gap: 22px; }
+}

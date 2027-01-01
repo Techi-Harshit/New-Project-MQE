@@ -1,0 +1,202 @@
+.about-photos .photo-card {
+  --inset: clamp(16px, 2.1vw, 32px);
+  --arrow-size: 48px;
+  --motion: cubic-bezier(.22, 1, .36, 1);
+  text-align: left;
+  color: var(--ivory);
+  background: var(--teal);
+  isolation: isolate;
+}
+
+.photo-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: -1;
+}
+.photo-movement {
+  position: absolute;
+  inset: -8px;
+  z-index: -2;
+}
+.photo-movement img { transition: transform 1200ms var(--motion); }
+
+.photo-visual::before, .photo-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 42%, #0A403FE0);
+}
+.photo-visual::after {
+  background: linear-gradient(transparent 18%, #0A403FF5 95%);
+  opacity: 0;
+  transition: opacity 750ms var(--motion);
+}
+
+.photo-number {
+  position: absolute;
+  top: var(--inset);
+  left: var(--inset);
+  font: 500 14px/1 Manrope, sans-serif;
+  letter-spacing: .12em;
+  padding: 6px 8px;
+  background: #0A403F99;
+}
+
+.photo-copy {
+  position: absolute;
+  bottom: var(--inset);
+  left: var(--inset);
+  right: calc(var(--inset) + var(--arrow-size) + 16px);
+}
+.photo-title {
+  display: block;
+  font: 400 clamp(30px, 3.5vw, 54px)/1.04 var(--serif);
+  letter-spacing: -.025em;
+}
+.photo-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 11px/1.4 Manrope, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 9px;
+}
+.photo-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 650ms var(--motion) 100ms;
+}
+.photo-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 750ms var(--motion);
+}
+.photo-extra > span { overflow: hidden; }
+.photo-description, .photo-link, .photo-eyebrow {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 500ms var(--motion), transform 650ms var(--motion);
+}
+.photo-description {
+  display: block;
+  max-width: 34ch;
+  padding-top: 12px;
+  font: 400 clamp(14px, 1.1vw, 17px)/1.45 Manrope, sans-serif;
+}
+.photo-link {
+  display: inline-block;
+  margin-top: 14px;
+  padding-bottom: 4px;
+  font: 600 14px/1.4 Manrope, sans-serif;
+  position: relative;
+}
+.photo-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 500ms var(--motion) 250ms;
+}
+.photo-arrow {
+  position: absolute;
+  bottom: var(--inset);
+  right: var(--inset);
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 400 24px/1 Manrope, sans-serif;
+  transition: background-color 450ms var(--motion), color 450ms var(--motion), border-color 450ms var(--motion);
+}
+.photo-arrow span { transition: transform 450ms var(--motion); }
+.photo-card:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+
+.photo-card:is(:hover, :focus-visible) .photo-visual::after { opacity: 1; }
+.photo-card:is(:hover, :focus-visible) img { transform: scale(1.055); }
+.photo-card:is(:hover, :focus-visible) .photo-extra { grid-template-rows: 1fr; }
+.photo-card:is(:hover, :focus-visible) :is(.photo-eyebrow, .photo-description, .photo-link) {
+  opacity: 1;
+  transform: none;
+}
+.photo-card:is(:hover, :focus-visible) .photo-eyebrow { transition-delay: 50ms; }
+.photo-card:is(:hover, :focus-visible) .photo-description { transition-delay: 150ms; }
+.photo-card:is(:hover, :focus-visible) .photo-link { transition-delay: 220ms; }
+.photo-card:is(:hover, :focus-visible) .photo-eyebrow::before,
+.photo-card:is(:hover, :focus-visible) .photo-link::after { transform: scaleX(1); }
+.photo-card:is(:hover, :focus-visible) .photo-arrow {
+  color: var(--teal);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.photo-card:is(:hover, :focus-visible) .photo-arrow span { transform: translate(3px, -3px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-photos .photo-card[data-reveal] {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+  }
+  .photo-visual {
+    clip-path: inset(100% 0 0);
+    transition: clip-path 850ms var(--motion);
+  }
+  .photo-card:last-child .photo-visual { transition-delay: 120ms; }
+  .photo-card:is(.revealed, :focus-visible) .photo-visual { clip-path: inset(0); }
+  .photo-card .photo-movement img { scale: 1.04; transition: scale 1000ms var(--motion), transform 1200ms var(--motion); }
+  .photo-card:is(.revealed, :focus-visible) img { scale: 1; }
+  .photo-card :is(.photo-copy, .photo-arrow, .photo-number) {
+    opacity: 0;
+    transition: opacity 450ms var(--motion) 650ms;
+  }
+  .photo-card:is(.revealed, :focus-visible) :is(.photo-copy, .photo-arrow, .photo-number) { opacity: 1; }
+  .photo-card:nth-child(2) :is(.photo-copy, .photo-arrow, .photo-number) { transition-delay: 770ms; }
+  .photo-card:focus-visible :is(.photo-visual, .photo-copy, .photo-arrow, .photo-number) {
+    transition-delay: 0ms;
+  }
+}
+
+@media (max-width: 1024px), (hover: none) {
+  .photo-visual::after { opacity: 1; }
+  .photo-card .photo-extra { grid-template-rows: 1fr; }
+  .photo-card .photo-description { opacity: 1; transform: none; }
+  .photo-card .photo-eyebrow, .photo-card .photo-link { display: none; }
+  .photo-card .photo-copy { right: var(--inset); bottom: calc(var(--inset) + var(--arrow-size) + 8px); }
+  .photo-card .photo-description { padding-top: 6px; }
+  .photo-card .photo-arrow { background: var(--gold); color: var(--teal); border-color: var(--gold); }
+}
+@media (max-width: 1024px) {
+  .editorial .about-photos { grid-template-columns: 3fr 2fr; gap: 14px; }
+  .about-photos .editorial-photo.photo-card {
+    --inset: clamp(16px, 3vw, 24px);
+    --arrow-size: 44px;
+    display: flex;
+    align-items: end;
+    min-height: clamp(280px, 39vw, 400px);
+    aspect-ratio: auto;
+    padding: 78px var(--inset) var(--inset);
+  }
+  .photo-card .photo-copy { position: static; padding-bottom: 56px; }
+  .photo-card .photo-description { font-size: 15px; line-height: 1.45; }
+  .photo-number { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .editorial .about-photos { grid-template-columns: 1fr; }
+  .about-photos .editorial-photo.photo-card { min-height: clamp(250px, 68vw, 320px); }
+  .photo-card .photo-copy { padding: 0 54px 0 0; }
+  .photo-card .photo-title { font-size: clamp(28px, 7vw, 36px); }
+  .photo-card .photo-description { font-size: 14px; }
+}

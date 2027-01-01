@@ -1,0 +1,7 @@
+.contact-location img { aspect-ratio: 2.1; }
+.contact-location p:not(.contact-kicker) { margin-top: 10px; }
+.contact-link { margin-top: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-location img { transition: filter 450ms ease; }
+  .contact-location:hover img { filter: brightness(1.06); }
+}

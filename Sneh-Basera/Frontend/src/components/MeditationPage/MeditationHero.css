@@ -1,0 +1,50 @@
+.meditation-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 84svh, 840px);
+  padding-block: calc(var(--header-height) + 50px) 60px;
+  color: var(--paper);
+  background: var(--ink);
+  overflow: hidden;
+}
+.meditation-hero img, .meditation-hero::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -1;
+}
+.meditation-hero img { object-position: 68% center; }
+.meditation-hero::after {
+  content: '';
+  background: linear-gradient(180deg, #052a2cb0, transparent 35%),
+              linear-gradient(90deg, #05292be8, #05292b94 38%, transparent 68%);
+}
+.meditation-hero h1 { line-height: 1; }
+.meditation-hero h1 > span { display: block; overflow: hidden; padding-bottom: .07em; }
+.meditation-hero h1 > span > * { display: block; }
+.meditation-hero p:not(.meditation-kicker) { max-width: 24em; font-size: 18px; }
+.meditation-hero em, .meditation-hero .meditation-kicker { color: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .meditation-hero.meditation-visible img { animation: meditation-settle 5s ease-out both; }
+  .meditation-hero.meditation-visible h1 > span > * {
+    animation: meditation-line 1050ms var(--ease) backwards;
+  }
+  .meditation-hero.meditation-visible h1 em { animation-delay: 140ms; }
+  .meditation-hero.meditation-visible .meditation-wrap > :not(h1) {
+    animation: meditation-enter 950ms var(--ease) backwards;
+  }
+  .meditation-hero.meditation-visible p:not(.meditation-kicker) { animation-delay: 260ms; }
+  @keyframes meditation-settle { from { transform: scale(1.065); } }
+  @keyframes meditation-line { from { transform: translateY(110%); } }
+}
+@media (max-width: 700px) {
+  .meditation-hero { min-height: clamp(470px, 73svh, 630px); align-items: end; padding-bottom: 42px; }
+  .meditation-hero img { object-position: 68% center; }
+  .meditation-hero::after { background: linear-gradient(#05292ba6, #05292b20 26%, #05292be6 67%, #05292bfc); }
+  .meditation-hero p:not(.meditation-kicker) { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .meditation-hero { padding-top: calc(var(--header-height) + 64px); }
+}

@@ -1,0 +1,8 @@
+.reviews-home {
+  background: #0A403F;
+  color: #FAF9F4;
+}
+.reviews-heading .journal-kicker { color: #E3CA96; }
+@media (prefers-reduced-motion: no-preference) {
+  .review-sidenote:nth-child(2) { transition-delay: 90ms; }
+}

@@ -1,0 +1,82 @@
+section#faq {
+  background: #FAF9F4;
+  color: #0A403F;
+  padding-block: clamp(52px, 6vw, 96px);
+}
+section#faq .container {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  gap: clamp(32px, 7vw, 112px);
+  align-items: start;
+}
+#faq .faq-kicker {
+  color: #806033;
+  font: 700 12px/1.5 Manrope, sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+#faq .faq-intro h2 {
+  font-size: clamp(42px, 4.7vw, 72px);
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+#faq .faq-intro > p:not(.faq-kicker) { margin-top: 18px; max-width: 32ch; }
+#faq .faq-intro > a {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 600;
+}
+#faq details { border-top: 1px solid #0A403F40; }
+#faq details:last-child { border-bottom: 1px solid #0A403F40; }
+#faq summary {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 36px;
+  gap: 12px;
+  min-height: 76px;
+  font-size: clamp(16px, 1.25vw, 20px);
+  padding: 14px 0;
+}
+#faq .faq-number { color: #806033; font: 600 12px/1.5 Manrope, sans-serif; letter-spacing: .08em; }
+#faq summary::after {
+  content: '+';
+  width: 36px;
+  height: 36px;
+  border: 1px solid #0A403F55;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 250ms, color 250ms, transform 250ms;
+}
+#faq details[open] summary::after { content: '−'; background: #0A403F; color: #FAF9F4; }
+#faq summary:hover::after { background: #E3CA96; color: #0A403F; }
+#faq details p { margin-left: 44px; max-width: 65ch; line-height: 1.65; }
+@media (max-width: 800px) {
+  section#faq .container { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 700px) {
+  section#faq { padding-block: 40px; }
+  #faq summary { grid-template-columns: 24px minmax(0, 1fr) 36px; gap: 8px; }
+  #faq details p { margin-left: 32px; }
+}
+
+/* Questions */
+#faq { background: #dce7e6; padding-block: 5.7vw; }
+#faq .container {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+}
+#faq h3::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--ink);
+  margin-top: 22px;
+}
+@media (max-width: 800px) {
+  #faq .container { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 700px) {
+  #faq { padding-block: 44px; }
+}

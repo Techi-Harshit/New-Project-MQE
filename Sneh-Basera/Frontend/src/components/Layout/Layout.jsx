@@ -9,8 +9,8 @@ import './Layout.css'
 export default function Layout() {
   const gallery = useRef(null)
 
-  function openGallery() {
-    gallery.current.showModal()
+  function openGallery(index) {
+    gallery.current.open(Number.isInteger(index) ? index : 0)
   }
 
   return (

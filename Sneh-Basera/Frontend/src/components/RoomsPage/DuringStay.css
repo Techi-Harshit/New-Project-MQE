@@ -1,0 +1,5 @@
+.stay-next h2 { font-size: clamp(36px, 3.7vw, 58px); }
+@media (max-width: 950px) {
+  .stay-next { flex-wrap: wrap; gap: 12px 24px; justify-content: start; }
+  .stay-next h2 { width: 100%; }
+}
