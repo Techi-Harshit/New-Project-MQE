@@ -1,7 +1,6 @@
 import { stays } from '../../data/stays'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
-import { whatsapp } from '../../data/resort'
 import RoomPhoto from './RoomPhoto'
 import './Stays.css'
 
@@ -9,7 +8,6 @@ export default function Stays() {
   const [selected, setSelected] = useState(0)
   const section = useRef(null)
   const room = stays[selected]
-  const enquiry = whatsapp + '?text=' + encodeURIComponent('Hello Sneh Basera, I would like to enquire about a stay in the ' + room.name + '.')
 
   useEffect(() => {
     const element = section.current
@@ -48,9 +46,9 @@ export default function Stays() {
             </div>
           ))}
           <Link className="stay-details" to={'/rooms#' + room.id}>View {room.name} →</Link>
-          <a className="button stay-enquiry" href={enquiry} target="_blank" rel="noreferrer">
+          <Link className="button stay-enquiry" to="/rooms">
             Enquire about a stay <span aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

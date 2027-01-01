@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import { usePageTop } from '../hooks/usePageTop'
 import '../components/ContactPage/ContactPage.css'
 import ContactHero from '../components/ContactPage/ContactHero'
@@ -8,7 +9,15 @@ import SocialMedia from '../components/ContactPage/SocialMedia'
 
 export default function ContactPage() {
   usePageTop()
+  const { hash } = useLocation()
   const page = useRef(null)
+
+  useEffect(() => {
+    if (hash !== '#enquiry-form') return
+    const form = document.getElementById('enquiry-form')
+    if (!form) return
+    requestAnimationFrame(() => form.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [hash])
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')

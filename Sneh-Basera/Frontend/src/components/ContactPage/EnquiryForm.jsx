@@ -25,7 +25,7 @@ export default function EnquiryForm() {
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-')
   })
   return (
-    <section className="contact-form-panel" aria-labelledby="enquiry-heading">
+    <section id="enquiry-form" className="contact-form-panel" aria-labelledby="enquiry-heading">
       <p className="contact-kicker">Guest enquiries</p>
       <h2 id="enquiry-heading">Tell us about <em>your visit</em></h2>
       <p>Share your plans and our team can help with availability, dining or meditation timings.</p>
